@@ -60,12 +60,12 @@ yay -S --needed - < aur.list
 for d in fuzzel hypr kitty mako waybar wlogout yazi; do ln -sfn "$PWD/$d" ~/.config/"$d"; done
 ln -sf "$PWD"/.zshrc "$PWD"/.zshenv "$PWD"/.tmux.conf "$PWD"/.tmux.conf.local ~/
 
-# /etc files (pacman hooks, snapshot config)
+# /etc files (pacman hooks, snapshot config, NM -> systemd-resolved DNS)
 sudo ./system/install.sh
 sudo systemctl enable --now snapper-cleanup.timer
 ```
 
-Enable the usual services: `NetworkManager`, `ly@tty2`, `bluetooth`, `tlp`, `supergfxd`.
+Enable the usual services: `NetworkManager`, `systemd-resolved` (required: `/etc/resolv.conf` is linked to its stub), `ly@tty2`, `bluetooth`, `tlp`, `supergfxd`.
 
 ### `system/`
 

@@ -277,3 +277,6 @@ thelp() {
 
 # opencode
 export PATH=/home/contessa/.opencode/bin:$PATH
+
+# direnv
+eval "$(direnv hook zsh)"

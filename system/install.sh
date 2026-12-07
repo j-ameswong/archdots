@@ -12,6 +12,9 @@
 # The cost of copying is that edits made on the live system do not flow back
 # here automatically. Use `./system/install.sh --pull` to pick them up.
 #
+# LINKS are root-owned symlinks to system paths (never into this repo), so
+# they carry none of the risk above. --pull ignores them.
+#
 # Usage:
 #   ./system/install.sh           deploy repo -> system (default)
 #   ./system/install.sh --pull    copy live system files back into the repo
@@ -29,6 +32,12 @@ FILES=(
     "snap-pac.ini:0644"
     "snapper/configs/root:0640"
     "systemd/system/snapper-timeline.timer.d/weekly.conf:0644"
+    "NetworkManager/conf.d/dns.conf:0644"
+)
+
+# "<path relative to /etc>:<absolute symlink target>"
+LINKS=(
+    "resolv.conf:/run/systemd/resolve/stub-resolv.conf"
 )
 
 push() {
@@ -51,6 +60,21 @@ push() {
 
         echo "  installing $dest ($mode)"
         sudo install -D -o root -g root -m "$mode" -- "$src" "$dest"
+    done
+
+    local target
+    for entry in "${LINKS[@]}"; do
+        rel="${entry%%:*}"
+        target="${entry#*:}"
+        dest="/etc/$rel"
+
+        if [[ "$(readlink -- "$dest" 2>/dev/null)" == "$target" ]]; then
+            echo "  unchanged  $dest -> $target"
+            continue
+        fi
+
+        echo "  linking    $dest -> $target"
+        sudo ln -sfn -- "$target" "$dest"
     done
 }
 
@@ -97,6 +121,21 @@ show_diff() {
             sudo diff -- "$src" "$dest" || true
         fi
     done
+
+    local target current
+    for entry in "${LINKS[@]}"; do
+        rel="${entry%%:*}"
+        target="${entry#*:}"
+        current="$(readlink -- "/etc/$rel" 2>/dev/null || true)"
+
+        if [[ "$current" == "$target" ]]; then
+            echo "== $rel: in sync (-> $target)"
+        elif [[ -n "$current" ]]; then
+            echo "== $rel: links to $current, want $target"
+        else
+            echo "== $rel: not a symlink, want -> $target"
+        fi
+    done
 }
 
 case "${1:-}" in
@@ -114,7 +153,7 @@ case "${1:-}" in
         show_diff
         ;;
     -h|--help)
-        sed -n '2,19p' "${BASH_SOURCE[0]}" | sed 's/^# \?//'
+        sed -n '2,22p' "${BASH_SOURCE[0]}" | sed 's/^# \?//'
         ;;
     *)
         echo "unknown option: $1" >&2
