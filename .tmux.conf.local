@@ -71,7 +71,6 @@ tmux_conf_new_pane_reconnect_ssh=false
 # see https://github.com/termstandard/colors
 tmux_conf_24b_colour=auto
 
-
 # -- theming -------------------------------------------------------------------
 
 # enable or disable theming:
@@ -409,7 +408,8 @@ tmux_conf_urlscan_options="--compact --dedupe"
 
 set -g visual-activity off #!important
 set -g allow-passthrough on #!important
-set -g default-terminal "screen-256color" #!important
+set -g default-terminal "tmux-256color"
+# set -g default-terminal "screen-256color" #!important
 set -ag terminal-overrides ",xterm-256color:RGB" #!important
 
 # status bar shown by default, cleaner gap between window names

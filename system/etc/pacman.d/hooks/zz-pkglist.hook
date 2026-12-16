@@ -1,0 +1,18 @@
+# Keep pkg.list / aur.list in the dotfiles repo in sync with installed packages.
+#
+# Delayed because yay installs AUR packages with `pacman -U` and only afterwards
+# marks dependencies with `pacman -D --asdeps`; running right away would list
+# them as explicitly installed. `pacman -D` itself does not trigger hooks.
+#
+# --uid matters: the script lives in a user-writable repo, so it must not run
+# as root.
+[Trigger]
+Operation = Install
+Operation = Remove
+Type = Package
+Target = *
+
+[Action]
+Description = Scheduling package list refresh...
+When = PostTransaction
+Exec = /usr/bin/systemd-run --quiet --collect --on-active=30s --timer-property=AccuracySec=1s --uid=contessa /home/contessa/Documents/Archdots/archdots/system/update-pkglists.sh

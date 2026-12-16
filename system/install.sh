@@ -28,6 +28,7 @@ SRC_DIR="$SCRIPT_DIR/etc"
 # "<path relative to etc/>:<mode to install with>"
 FILES=(
     "pacman.d/hooks/99-secureboot-sign.hook:0644"
+    "pacman.d/hooks/zz-pkglist.hook:0644"
     "pacman.d/hooks/zzz-snapper-cleanup.hook:0644"
     "snap-pac.ini:0644"
     "snapper/configs/root:0640"

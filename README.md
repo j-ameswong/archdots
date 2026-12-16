@@ -32,7 +32,7 @@ dotfiles for my setup
 hypr/ fuzzel/ kitty/ mako/ waybar/ wlogout/ yazi/   -> ~/.config/<name>   (symlinked)
 .zshrc .zshenv .tmux.conf .tmux.conf.local          -> ~/                 (symlinked)
 system/etc/...                                      -> /etc/...           (copied, see below)
-pkg.list / aur.list                                 pacman -Qqen / -Qqem
+pkg.list / aur.list                                 pacman -Qqen / -Qqem   (auto-updated, see below)
 hypr/scripts/                                       wallpaper picker, tmux pickers, screenshots, waybar auto-hide
 ```
 
@@ -74,6 +74,8 @@ Enable the usual services: `NetworkManager`, `systemd-resolved` (required: `/etc
 ./system/install.sh --pull   # /etc -> repo, after editing live
 ./system/install.sh --diff   # show drift
 ```
+
+`zz-pkglist.hook` refreshes `pkg.list` / `aur.list` about 30s after packages are installed or removed. It hardcodes the user and repo path, so edit it if either differs. After changing install reasons with `pacman -D`, run `./system/update-pkglists.sh` by hand.
 
 ## Keybinds
 
