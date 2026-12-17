@@ -280,3 +280,7 @@ export PATH=/home/contessa/.opencode/bin:$PATH
 
 # direnv
 eval "$(direnv hook zsh)"
+
+# nvm
+source /usr/share/nvm/init-nvm.sh
+
