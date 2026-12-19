@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=shadPS4
+Comment=PlayStation 4 emulator (Big Picture)
+Exec=/home/contessa/apps/emu/v.0.18.0/Shadps4-sdl.AppImage --big-picture
+Icon=net.shadps4.shadPS4
+Categories=Game;Emulator;
+StartupWMClass=shadps4
+Terminal=false

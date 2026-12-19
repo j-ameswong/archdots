@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Bloodborne
+Comment=Play via shadPS4
+Exec=/home/contessa/apps/emu/v.0.18.0/Shadps4-sdl.AppImage --game /home/contessa/apps/Bloodborne/CUSA03173/eboot.bin
+Icon=bloodborne
+Categories=Game;
+StartupWMClass=shadps4
+Terminal=false

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=MagicaVoxel
+Comment=Voxel art editor (Wine)
+Exec=wine /home/contessa/apps/MagicaVoxel/MagicaVoxel.exe
+Path=/home/contessa/apps/MagicaVoxel
+Icon=magicavoxel
+Categories=Graphics;3DGraphics;
+StartupWMClass=magicavoxel.exe
+Terminal=false

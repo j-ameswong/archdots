@@ -31,6 +31,8 @@ dotfiles for my setup
 ```
 hypr/ fuzzel/ kitty/ mako/ waybar/ wlogout/ yazi/   -> ~/.config/<name>   (symlinked)
 .zshrc .zshenv .tmux.conf .tmux.conf.local          -> ~/                 (symlinked)
+applications/*.desktop                              -> ~/.local/share/applications/              (symlinked, launchers for ~/apps)
+applications/icons/*.png                            -> ~/.local/share/icons/hicolor/256x256/apps/ (symlinked)
 system/etc/...                                      -> /etc/...           (copied, see below)
 pkg.list / aur.list                                 pacman -Qqen / -Qqem   (auto-updated, see below)
 hypr/scripts/                                       wallpaper picker, tmux pickers, screenshots, waybar auto-hide
@@ -59,6 +61,11 @@ yay -S --needed - < aur.list
 # configs -> $HOME
 for d in fuzzel hypr kitty mako waybar wlogout yazi; do ln -sfn "$PWD/$d" ~/.config/"$d"; done
 ln -sf "$PWD"/.zshrc "$PWD"/.zshenv "$PWD"/.tmux.conf "$PWD"/.tmux.conf.local ~/
+
+# fuzzel launchers for AppImages / Wine apps in ~/apps
+mkdir -p ~/.local/share/applications ~/.local/share/icons/hicolor/256x256/apps
+ln -sf "$PWD"/applications/*.desktop ~/.local/share/applications/
+ln -sf "$PWD"/applications/icons/*.png ~/.local/share/icons/hicolor/256x256/apps/
 
 # /etc files (pacman hooks, snapshot config, NM -> systemd-resolved DNS)
 sudo ./system/install.sh

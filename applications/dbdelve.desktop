@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=DBDelve
+Comment=A fast, native, multi-engine database client
+Exec=/home/contessa/apps/dbdelve-0.8.2-x86_64.AppImage %F
+Icon=dbdelve
+Categories=Development;Database;
+MimeType=application/vnd.sqlite3;application/x-sqlite3;
+StartupWMClass=dbdelve
+Terminal=false
